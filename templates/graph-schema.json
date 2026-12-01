@@ -1,0 +1,49 @@
+{
+  "_note": "完整结果骨架与受控词表，不是正式案例答案；示例 ID 不得进入正式结果。",
+  "_entity_type_vocabulary": ["researcher", "material", "method", "task", "metric", "conclusion"],
+  "_relation_type_vocabulary": ["uses", "compares", "outperforms", "supports", "contradicts", "produces", "is_a"],
+  "case_id": "<from /input/case.json>",
+  "status": "success | partial | failed",
+  "status_reason": "<完成范围与状态原因>",
+  "output_contract": {},
+  "nodes": [
+    {
+      "id": "N001",
+      "label": "<实体规范名>",
+      "type": "<受控实体类型>",
+      "source_id": "<该实体所属论文的独立来源 ID>",
+      "paragraph_id": "<组织方 JATS 段落 ID>",
+      "quote": "<逐字原文短引>",
+      "mention": "<原文中的实体表述>",
+      "provenance": "self | cited"
+    }
+  ],
+  "edges": [
+    {
+      "id": "R001",
+      "head": "<已存在节点 ID>",
+      "relation": "<受控关系类型>",
+      "tail": "<已存在节点 ID>",
+      "direction": "<head 到 tail 的语义方向>",
+      "condition": "<适用条件或 null>",
+      "source_id": "<证据所属论文 ID>",
+      "paragraph_id": "<组织方 JATS 段落 ID>",
+      "quote": "<逐字原文短引>",
+      "evidence_type": "direct | indirect"
+    }
+  ],
+  "merges": [{"kept_id": "<保留节点>", "merged_ids": ["<被合并节点>"], "merge_reason": "<同指依据>", "evidence": "<原文位置与短引>"}],
+  "conflicts": [{"id_a": "<节点 A>", "id_b": "<节点 B>", "why_not_merged": "<不得合并的具体原因>"}],
+  "queries": [
+    {
+      "query": "<实际执行的查询>",
+      "result_node_ids": ["<命中节点 ID>"],
+      "result_edge_ids": ["<命中边 ID>"],
+      "evidence": [{"source_id": "<论文 ID>", "paragraph_id": "<段落 ID>", "quote": "<原文短引>"}],
+      "note": "<无结果或不确定关系说明>"
+    }
+  ],
+  "sources": [{"path": "<实际材料路径>", "how": "<读取方式>"}],
+  "uncertainty": [{"item": "<未报告或冲突项>", "why": "<原因>", "action": "<处置>"}],
+  "change_log": [{"time": "<ISO 时间>", "what": "<改动>", "why": "<原因>"}]
+}
